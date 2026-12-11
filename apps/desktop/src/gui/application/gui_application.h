@@ -209,6 +209,11 @@ private:
   bool SwitchStreamDisplay(StreamView& view, int slot);
   void SwitchStreamDisplayByShortcut(StreamView& view,
                                      LocalDisplaySwitchRequest request);
+  bool SendVideoSettings(const std::shared_ptr<RemoteSession>& props,
+                         int quality, int frame_rate, int preference);
+  void SendSuperScreenCommand(const std::shared_ptr<RemoteSession>& props,
+                              SuperScreenCommandFlag flag, bool solo, int width,
+                              int height, int hz, bool sync_fps);
   void SyncSessionUnlock(StreamView& view);
   void SyncStreamCursor(StreamView& view);
   void ShowStreamWindow(const std::shared_ptr<RemoteSession>& session);
